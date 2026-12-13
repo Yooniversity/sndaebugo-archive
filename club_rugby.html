@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>럭비부 — 특별활동사</title>
+  <meta name="description" content="경성사범학교에서 서울사대부고로 이어진 럭비부의 역사. 식민지기 신문기사 기반 클럽활동 페이지.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css?v=209">
+  <style>
+    /* ===== 클럽활동 페이지 전용 보강 (style.css 흑백 토큰 재사용) ===== */
+    :root{
+      --cl-shadow: 0 1px 2px rgba(20,20,20,.05), 0 10px 30px rgba(20,20,20,.09);
+      --cl-shadow-sm: 0 1px 2px rgba(20,20,20,.05), 0 4px 14px rgba(20,20,20,.07);
+      --cl-shadow-lg: 0 2px 6px rgba(20,20,20,.07), 0 20px 50px rgba(20,20,20,.13);
+      --cl-key: #f2c200;        /* 키컬러: 기억의 재구성 원 노랑 */
+      --cl-key-ink: #4a3b00;    /* 노랑 위 텍스트 */
+      --cl-key-wash: #fdf4cf;   /* 옅은 노랑 배경 */
+    }
+    .cl-main { padding-bottom: 20px; }
+    .cl-draft { font-size: .72rem; letter-spacing: .14em; color: var(--cl-key-ink); font-weight: 800;
+                background: var(--cl-key-wash); border: none; border-radius: 999px; padding: 4px 12px; display: inline-block; }
+
+    /* 히어로 보조: 지표 — 음영 카드 */
+    .cl-stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 32px 0 0; }
+    .cl-stat { flex: 1 1 150px; padding: 18px 20px; background: #fff; border-radius: 10px;
+               box-shadow: var(--cl-shadow); border-top: 3px solid var(--cl-key); }
+    .cl-stat b { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .cl-stat small { display: block; margin-top: 4px; font-size: .78rem; color: var(--muted); }
+
+    /* 섹션 */
+    .cl-sec { padding: 52px 0; border-top: 1px solid var(--line); }
+    .cl-sec:first-child { border-top: none; }
+    .cl-kicker { letter-spacing: .22em; font-size: .72rem; text-transform: uppercase;
+                 color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+    .cl-h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; letter-spacing: -.025em;
+             margin: 0 0 10px; line-height: 1.2; }
+    .cl-sub { color: var(--muted); font-size: .95rem; margin: 0 0 30px; max-width: 46em; }
+    .cl-sec p { max-width: 46em; }
+    .cl-sec h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -.015em; margin: 30px 0 8px; }
+
+    /* 인용(pull) — 음영 박스 + 노랑 바 */
+    .cl-pull { border-left: 4px solid var(--cl-key); padding: 20px 24px; margin: 28px 0;
+               background: #fff; border-radius: 0 10px 10px 0; box-shadow: var(--cl-shadow-sm);
+               font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.5; letter-spacing: -.01em; }
+    .cl-pull cite { display: block; margin-top: 10px; font-style: normal; font-size: .82rem; color: var(--muted); }
+
+    /* 연표 — 각 이벤트를 음영 카드로 */
+    .cl-tl { position: relative; padding-left: 26px; }
+    .cl-tl::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 14px; width: 2px; background: var(--line); }
+    .cl-ev { position: relative; background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; box-shadow: var(--cl-shadow-sm); }
+    .cl-ev.is-peak { box-shadow: var(--cl-shadow); }
+    .cl-ev::before { content: ""; position: absolute; left: -27px; top: 20px; width: 12px; height: 12px;
+                     border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px #fff; z-index: 1; }
+    .cl-ev.is-peak::before { background: var(--cl-key); box-shadow: 0 0 0 4px #fff, 0 2px 8px rgba(242,194,0,.55); }
+    .cl-yr { font-size: .74rem; font-weight: 700; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+    .cl-ev.is-peak .cl-yr { color: var(--cl-key-ink); background: var(--cl-key-wash); display: inline-block; padding: 1px 9px; border-radius: 999px; }
+    .cl-eh { font-size: 1.08rem; font-weight: 700; letter-spacing: -.015em; margin: 5px 0 5px; }
+    .cl-ed { color: #555; font-size: .92rem; line-height: 1.65; }
+
+    /* 기록 그리드 — 음영 카드 */
+    .cl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .cl-rec { background: #fff; padding: 24px 22px; border-radius: 12px; box-shadow: var(--cl-shadow);
+              border-top: 3px solid var(--cl-key); transition: transform .14s, box-shadow .14s; }
+    .cl-rec:hover { transform: translateY(-3px); box-shadow: var(--cl-shadow-lg); }
+    .cl-rec b { display: block; font-size: 1.8rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+    .cl-rec h4 { margin: 12px 0 6px; font-size: .98rem; font-weight: 700; letter-spacing: -.01em; }
+    .cl-rec p { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.55; }
+
+    /* 선수 이름칩 */
+    .cl-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 6px; }
+    .cl-name { background: #efefef; color: var(--ink); font-size: .92rem; font-weight: 600;
+               padding: 4px 11px; border-radius: 2px; letter-spacing: .01em; }
+    .cl-note { font-size: .8rem; color: var(--muted); margin: 4px 0 0; }
+
+    /* 막대 — 음영 박스 + 노랑 강조 */
+    .cl-bars { display: flex; align-items: flex-end; gap: 14px; height: 160px; margin: 22px 0 8px;
+               padding: 18px 18px 14px; background: #fff; border-radius: 12px; box-shadow: var(--cl-shadow); }
+    .cl-bars .b { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 7px; }
+    .cl-bars .b i { display: block; width: 100%; max-width: 40px; background: #e3ded0; border-radius: 4px 4px 0 0; }
+    .cl-bars .b.hot i { background: var(--cl-key); }
+    .cl-bars .b span { font-size: .74rem; color: var(--muted); }
+    .cl-bars .b em { font-size: .8rem; font-style: normal; font-weight: 800; color: var(--ink); }
+    .cl-bars .b.hot em { color: var(--cl-key-ink); }
+
+    /* 자료 출처 — 음영 카드 */
+    .cl-refs { display: grid; gap: 12px; margin-top: 8px; }
+    .cl-ref { display: flex; gap: 14px; padding: 16px 20px; background: #fff; border-radius: 10px;
+              box-shadow: var(--cl-shadow-sm); align-items: baseline; }
+    .cl-ref .n { flex: 0 0 auto; font-size: .68rem; font-weight: 800; color: var(--cl-key-ink);
+                 background: var(--cl-key-wash); border-radius: 999px; padding: 2px 10px; letter-spacing: .04em; }
+    .cl-ref b { font-size: .98rem; font-weight: 700; letter-spacing: -.01em; }
+    .cl-ref small { display: block; color: var(--muted); font-size: .84rem; margin-top: 2px; }
+    .cl-ref a { text-underline-offset: 2px; text-decoration: underline; }
+
+    .cl-callout { border: none; border-left: 4px solid var(--cl-key); border-radius: 0 12px 12px 0;
+                  padding: 22px 24px; margin-top: 22px; background: #fff; box-shadow: var(--cl-shadow); }
+    .cl-callout b { font-weight: 700; }
+    .cl-callout p { margin: 0 0 10px; }
+    .cl-callout p:last-child { margin: 0; }
+
+    @media (max-width: 640px) {
+      .cl-stat { flex-basis: 45%; border-right: none; padding-right: 0; }
+      .cl-sec { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap authbar">
+      <a class="home-link" href="home.html"><img class="home-logo" src="img/logo.png" alt="서울사대부고 교표"></a>
+      <p class="eyebrow">서울대학교 사범대학 부설고등학교 역사관</p>
+      <span class="auth-user"><span class="cl-draft">초안 · DRAFT</span></span>
+    </div>
+    <div class="wrap header-inner">
+      <div class="header-left">
+        <p class="eyebrow">특별활동사 · 클럽활동</p>
+        <h1>럭비부</h1>
+        <p class="lead">경성사범학교(京城師範學校)에서 서울대학교 사범대학 부설고등학교로 이어진 럭비부는,
+          식민지기 <em>조선 중등 럭비를 대표한 명문</em>이었다. 신문기사로 복원한 그 역사.</p>
+        <div class="cl-stats">
+          <div class="cl-stat"><b>1920s~</b><small>경성사범 럭비부 태동</small></div>
+          <div class="cl-stat"><b>전일본 조선대표</b><small>중등학교 럭비대회 상시 출전</small></div>
+          <div class="cl-stat"><b>제13·14·15회</b><small>전일본중등 우승권 (1931~33)</small></div>
+          <div class="cl-stat"><b>122건+</b><small>신문기사로 확인된 활동</small></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap cl-main">
+
+    <section class="cl-sec">
+      <p class="cl-kicker">개관</p>
+      <h2 class="cl-h2">조선 최강의 중등 럭비</h2>
+      <p class="cl-sub">서울사대부고의 전신 경성사범학교는 1920~30년대 조선 럭비의 심장이었다.</p>
+      <p>럭비(당시 표기 ‘럭비蹴球’·‘럭비-풋볼’)가 조선에 들어온 것은 1920년대 중후반. 아직 “수입된 지
+        삼사 년”에 불과하던 시기, <strong>경성사범(京城師範)은 “순전한 우리 사람으로 조직된” 대표팀</strong>의
+        하나로 등장해 곧 조선 중등 럭비의 정상에 올랐다.</p>
+      <p>경성사범은 오사카 마이니치(大每) 주최 <strong>전일본중등학교 럭비대회에 ‘조선대표’로 출전</strong>하여
+        1931·1932·1933년 연속 우승권에 들었고, <strong>메이지신궁경기 동서중등 대항전에서도 우승</strong>했다.
+        1931년 1월에는 부산일보가 “조선에 처음으로 우승기를 선사한 학교”라 적었다.</p>
+      <blockquote class="cl-pull">“조선에 럭비蹴球가 수입된 지 삼사 년 …… 순전한 우리 사람으로 조직한 (京城師範).”
+        <cite>조선일보 1930. 12. 7. 「朝鮮 럭비代表로 滿洲遠征記」 (2)</cite></blockquote>
+    </section>
+
+    <section class="cl-sec">
+      <p class="cl-kicker">연표</p>
+      <h2 class="cl-h2">태동에서 소멸까지</h2>
+      <p class="cl-sub">도입기(1920s) → 전성기(1931~33) → 경쟁·쇠퇴(1934~39) → 전시 단절(1940~45)</p>
+      <div class="cl-tl">
+        <div class="cl-ev">
+          <div class="cl-yr">1927–1930 · 도입기</div>
+          <div class="cl-eh">조선 럭비의 여명, 경성사범의 등장</div>
+          <div class="cl-ed">제1차 조선–만주 대항 럭비전에 조선대표로 만주 원정(안동). 보성전문과 함께 조선 럭비의 양대 축.
+            <span class="badges"><span class="badge">동아일보 1930.12.2</span><span class="badge">조선일보 1930.12.7</span><span class="badge">매일신보 1930.11.29</span></span></div>
+        </div>
+        <div class="cl-ev is-peak">
+          <div class="cl-yr">1931 · 전성기</div>
+          <div class="cl-eh">메이지신궁 동서중등 대항전 우승 · 전일본중등 우승</div>
+          <div class="cl-ed">제6회 메이지신궁경기 동서중등 대항전에서 게이오보통부를 꺾고 대승. 제13회 전일본중등학교
+            럭비대회에서 덴리중학을 눌러 우승. <strong>“조선에 처음으로 우승기를 선사한 경성사범학교”</strong>(부산일보).
+            <span class="badges"><span class="badge">동아일보 1931.1.9</span><span class="badge">조선·동아 1931.11.1</span><span class="badge">부산일보 1931.1.13</span></span></div>
+        </div>
+        <div class="cl-ev is-peak">
+          <div class="cl-yr">1932 · 전성기</div>
+          <div class="cl-eh">제14회 전일본중등 럭비대회 우승 · 개선</div>
+          <div class="cl-ed">고시엔(남갑자원)에서 동지사중학 등을 꺾고 우승, “럭비 개선군(凱旋軍)” 귀환. 가을 중등럭비연맹전도
+            제패(대 용산중학 56:6 등 압도적).
+            <span class="badges"><span class="badge">조선일보 1932.1.10</span><span class="badge">동아일보 1932.1.11</span><span class="badge">조선일보 1932.11.24</span></span></div>
+        </div>
+        <div class="cl-ev is-peak">
+          <div class="cl-yr">1933 · 전성기</div>
+          <div class="cl-eh">제15회 전일본중등 럭비대회 우승</div>
+          <div class="cl-ed">덴리중학을 굴복시키고 조선대표로서 3년 연속 정상급 성적. 조선 중등 럭비계의 절대 강자로 군림.
+            <span class="badges"><span class="badge">조선일보 1933.1.9</span><span class="badge">동아일보 1933.1.8</span></span></div>
+        </div>
+        <div class="cl-ev">
+          <div class="cl-yr">1934–1939 · 경쟁·쇠퇴</div>
+          <div class="cl-eh">양정·배재의 도전, 조선대표 자리 이동</div>
+          <div class="cl-ed">1934년 신궁 중등결승에서 양정고보에 17:9로 패하며 왕좌를 내주기 시작. 1936·1938년에는 배재가
+            조선대표로 선발. 그래도 신궁·고시엔 단골 강호로 남음.
+            <span class="badges"><span class="badge">조선일보 1934.11.16</span><span class="badge">동아일보 1934.12.1</span><span class="badge">조선일보 1938.11.28</span></span></div>
+        </div>
+        <div class="cl-ev">
+          <div class="cl-yr">1940–1945 · 전시 단절</div>
+          <div class="cl-eh">경기 럭비의 소멸, ‘학도 체육’으로의 대체</div>
+          <div class="cl-ed">동아·조선일보 폐간(1940.8) 이후 럭비 기사는 급감하고, 신문아카이브에서 “경성사범 럭비”는
+            1940년 이후 <strong>0건</strong>. 경기 스포츠는 전시 체육통제 아래 ‘학도 체육’·‘체력장검정’·무도교련으로 대체되었다.
+            <span class="badges"><span class="badge">매일신보·경성일보 1941~44</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cl-sec">
+      <p class="cl-kicker">주요 기록</p>
+      <h2 class="cl-h2">신문이 전한 성적</h2>
+      <p class="cl-sub">신문기사로 확인되는 경성사범 럭비부의 대표 기록.</p>
+      <div class="cl-grid">
+        <div class="cl-rec"><b>3년 연속</b><h4>전일본중등 럭비대회 우승권</h4>
+          <p>제13·14·15회(1931~33) 조선대표 출전·우승. 특히 제14회(1932) 우승 후 ‘개선군’ 귀환.</p></div>
+        <div class="cl-rec"><b>優勝</b><h4>메이지신궁 동서중등 대항전</h4>
+          <p>1931년 제6회 메이지신궁경기에서 게이오보통부를 꺾고 우승.</p></div>
+        <div class="cl-rec"><b>56 : 6</b><h4>중등럭비연맹전 압승</h4>
+          <p>1932년 가을 리그 대 용산중학전 등에서 압도적 점수로 제패.</p></div>
+        <div class="cl-rec"><b>최초</b><h4>“조선에 우승기를 선사”</h4>
+          <p>부산일보 1931.1.13 — 조선 학교로서 처음으로 전국 규모 우승기를 가져온 팀.</p></div>
+      </div>
+    </section>
+
+    <section class="cl-sec">
+      <p class="cl-kicker">선수들</p>
+      <h2 class="cl-h2">이름으로 남은 선수들</h2>
+      <p class="cl-sub">신문 색인에 남은 경성사범 럭비부 조선인 선수들.</p>
+      <h3>1936년 전일본중등 조선예선 결승 출전 명단</h3>
+      <div class="cl-names">
+        <span class="cl-name">李慶薰</span><span class="cl-name">姜大萬</span><span class="cl-name">裵煥</span>
+        <span class="cl-name">林基洙</span><span class="cl-name">權泰利</span><span class="cl-name">孫慶男</span>
+        <span class="cl-name">黃奭昌</span><span class="cl-name">李三永</span><span class="cl-name">金鍾獻</span>
+        <span class="cl-name">元亨奎</span><span class="cl-name">金相潤</span><span class="cl-name">殷鼎基</span>
+        <span class="cl-name">金在岐</span><span class="cl-name">趙仁鎬</span><span class="cl-name">印康煥</span>
+      </div>
+      <p class="cl-note">출처: 매일신보 1936. 11. 24. 「럭비 朝鮮豫選決勝 培材優勝 對京城師範戰」 색인.</p>
+      <h3>1931년 교토제대 초빙전 출전 멤버(일부)</h3>
+      <div class="cl-names">
+        <span class="cl-name">申河均</span><span class="cl-name">金基西</span><span class="cl-name">權赫西</span><span class="cl-name">崔秉○</span>
+      </div>
+      <p class="cl-note">출처: 동아일보 1931. 4. 10. 「京大37 京師8 럭비第一回戰」. (일부 판독·일본인 선수 제외)</p>
+    </section>
+
+    <section class="cl-sec">
+      <p class="cl-kicker">시대 배경</p>
+      <h2 class="cl-h2">럭비부의 흥망과 식민지 체육사</h2>
+      <p class="cl-sub">럭비부의 성쇠는 시대의 흐름과 맞물려 있었다.</p>
+
+      <h3>조선학생체육총연맹 (1937)</h3>
+      <p>1937년 조선학생체육총연맹이 창립되어 13개 종목을 통할했다. 학생 스포츠를 하나의 체계로 묶으려는
+        시도였으나, 그 이면에는 체육에 대한 ‘통제책’이 작동하고 있었다. 경성사범이 뛰던 학생 럭비·축구 리그도
+        이 연맹 산하 경기연맹이 주최했다.</p>
+
+      <h3>전시 체제와 ‘학도 체육’ — 럭비를 밀어낸 것들</h3>
+      <p>중일전쟁(1937) 이후 체육은 ‘연성(鍊成)’으로 바뀌었다. 무도교련·글라이더훈련·집단근로작업·야외연습이
+        학교를 채웠고, 경기 중심의 운동부는 설 자리를 잃었다. 신문에 실린 ‘학도 체육’ 기사와 ‘체력장검정’ 기사는
+        바로 이 전시기에 폭증한다.</p>
+      <div class="cl-bars" role="img" aria-label="연도별 학도 체육 기사 수: 1941년 17건, 1942년 40건, 1943년 31건, 1944년 10건">
+        <div class="b"><em>17</em><i style="height:42%"></i><span>1941</span></div>
+        <div class="b hot"><em>40</em><i style="height:100%"></i><span>1942</span></div>
+        <div class="b"><em>31</em><i style="height:78%"></i><span>1943</span></div>
+        <div class="b"><em>10</em><i style="height:25%"></i><span>1944</span></div>
+      </div>
+      <p class="cl-note">‘학도 체육’ 기사 수 추이(대한민국 신문 아카이브). 경기 럭비 기사가 1932년 정점을 찍은 뒤,
+        전시기에는 ‘학도 체육’ 동원 기사로 지형이 옮겨간다.</p>
+
+      <blockquote class="cl-pull">“選手 本位를 一擲(선수 중심을 버림) — 體力章 種目 全般에 徹底指導.”
+        <cite>매일신보 1943. 3. 25. 「女子體力章 實施 앞둔 各校의 準備」 — 경기에서 전시 체력훈련으로의 전환을 상징</cite></blockquote>
+      <p>체력장검정은 1943년 8월 중학교 이상 재학생까지 확대되었다. 《일제 말기의 한국체육사 연구》(이학래)가
+        지적하듯, 이 시기의 ‘체육’은 사실상 “체조라는 미명하의 군사훈련”이었다. 경성사범 럭비부의 기록이
+        1940년 이후 사라지는 것은 그 직접적 결과였다.</p>
+    </section>
+
+    <section class="cl-sec">
+      <p class="cl-kicker">자료 출처 · 더 읽기</p>
+      <h2 class="cl-h2">출처</h2>
+      <p class="cl-sub">본 페이지는 1차 신문자료와 ‘특별활동 컨텐츠’ 폴더에 수집된 연구자료를 바탕으로 작성되었다.</p>
+      <div class="cl-refs">
+        <div class="cl-ref"><span class="n">신문</span><div>
+          <b>네이버 뉴스 라이브러리</b>
+          <small>동아일보·조선일보 (1920~1940.8). 「경성사범 럭비」 122건 등. 기사별 뷰어 링크는 조사 보고서(.md) 참조.</small>
+          <a href="https://newslibrary.naver.com" target="_blank" rel="noopener">newslibrary.naver.com ↗</a></div></div>
+        <div class="cl-ref"><span class="n">신문</span><div>
+          <b>대한민국 신문 아카이브(국립중앙도서관)</b>
+          <small>매일신보·경성일보·부산일보·중앙일보. 전시기(1941~45) 보완.</small>
+          <a href="https://nl.go.kr/newspaper/keyword_search.do?search_keyword=경성사범 럭비" target="_blank" rel="noopener">‘경성사범 럭비’ 검색 ↗</a></div></div>
+        <div class="cl-ref"><span class="n">연구</span><div>
+          <b>일제강점기 한국럭비의 보급과정에 관한 연구</b>
+          <small>안진만, 중앙대학교 교육대학원 석사학위논문, 2022.</small></div></div>
+        <div class="cl-ref"><span class="n">연구</span><div>
+          <b>일제강점기 배재 럭비부의 활동</b>
+          <small>경성사범의 라이벌 배재 럭비부 사례 — 조선 중등 럭비 지형 이해.</small></div></div>
+        <div class="cl-ref"><span class="n">연구</span><div>
+          <b>일제 말기의 한국체육사 연구 — 군국주의의 성격을 중심으로</b>
+          <small>이학래. (한글 변환본 포함) 전시 체육통제·체력장검정 논지.</small></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      서울대학교 사범대학 부설고등학교 역사관 · 특별활동사 — 럭비부 (클럽활동 페이지 초안)
+      <div class="fine">작성 2026. 11. 19. · 검토 후 수정 예정 · 1차 신문자료 + 수집 연구자료 기반</div>
+    </div>
+  </footer>
+</body>
+</html>
