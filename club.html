@@ -675,7 +675,7 @@
     const PH={RCY:'RCY'};
     function chip(id,o){o=o||{};
       const nm=NAME[id]||id;
-      const src=ICONS[id]||((id.indexOf('club_')===0||id==='RCY')?('illustrations/'+id+'.png'):'');
+      const src=ICONS[id]||((id.indexOf('club_')===0||id==='RCY'||id==='BORI')?('illustrations/'+id+'.png'):'');
       const img=src?`<span class="ic-img"><img src="${src}" alt=""></span>`
                    :`<span class="ic-img"><span class="ic-ph">${PH[id]||nm.slice(0,2)}</span></span>`;
       let b=''; if(o.neww)b='<span class="bdg new">NEW</span>'; else if(o.back)b='<span class="bdg back">부활</span>';
