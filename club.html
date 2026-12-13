@@ -991,5 +991,24 @@
 })();
 </script>
 
+<style>
+body.embedded .site-header, body.embedded .site-footer { display: none !important; }
+body.embedded .ctab-bar { position: static; }
+body.embedded { background: transparent; }
+</style>
+<script>
+(function(){
+  if (window.self === window.top) return;              /* 단독 페이지로 열면 그대로 */
+  document.body.classList.add('embedded');
+  function postH(){
+    parent.postMessage({ clubArchiveHeight: document.documentElement.scrollHeight }, '*');
+  }
+  window.addEventListener('load', postH);
+  if (window.ResizeObserver) { new ResizeObserver(postH).observe(document.body); }
+  document.addEventListener('click', function(e){ if (e.target.closest('.ctab')) setTimeout(postH, 80); });
+  setTimeout(postH, 300);
+})();
+</script>
+
 </body>
 </html>

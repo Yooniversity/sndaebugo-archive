@@ -355,16 +355,9 @@ a { color: var(--ink); text-underline-offset: 2px; }
 }
 .btn-outline:hover { background: #fafafa; color: var(--ink); border-color: var(--ink); }
 .btn-block { display: block; width: 100%; text-align: center; }
-.club-archive-cta {
-  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-  justify-content: space-between;
-  border: 1px solid var(--line); border-radius: 4px;
-  background: #fafafa; padding: 20px 22px; margin: 18px 0 26px;
-}
-.club-archive-cta .cac-text { flex: 1 1 320px; }
-.club-archive-cta h3 { margin: 0 0 6px; font-size: 1.05rem; }
-.club-archive-cta p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
-.club-archive-cta .btn { flex: 0 0 auto; white-space: nowrap; }
+.club-archive-wrap { margin: 10px 0 30px; }
+#clubArchiveFrame { width: 100%; border: 0; min-height: 640px; display: block; }
+.club-photo-h { margin: 28px 0 10px; font-size: 1.1rem; padding-top: 22px; border-top: 1px solid var(--line); }
 
 /* ---------- 로그인 다이얼로그 ---------- */
 .login-modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
